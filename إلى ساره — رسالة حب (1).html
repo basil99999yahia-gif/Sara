@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- العنوان والميتا تاق عشان لما ترسل الرابط في واتساب يظهر بنفس شكل الصورة -->
+    <title>إلى ساره — رسالة حب</title>
+    <meta name="description" content="إلى حبيبتي ساره المالكة قلبي وحياتي ❤️ — رسالة خاصة لـ سرو">
+    <meta property="og:title" content="إلى ساره — رسالة حب">
+    <meta property="og:description" content="افتحي ده.. بس وإنتي براك ❤️">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri for poetic elegance & Tajawal for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #14040a;
+            --bg-crimson: #2b0916;
+            --rose-glow: #ff4d6d;
+            --gold-soft: #e6b87d;
+            --rose-light: #ffd6de;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at top center, #330b1b 0%, #19050d 55%, #0d0206 100%);
+            color: #fff5f7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-poetic {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية القلوب والجزيئات الطائرة */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* بطاقة زجاجية فاخرة */
+        .glass-card {
+            background: rgba(43, 9, 22, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 182, 193, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(255, 77, 109, 0.08);
+        }
+
+        /* تصميم الظرف الافتتاحي */
+        .envelope-wrapper {
+            perspective: 1000px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+
+        .envelope-box {
+            background: linear-gradient(145deg, #3b0d1f 0%, #220611 100%);
+            border: 1.5px solid rgba(230, 184, 125, 0.35);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 77, 109, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .envelope-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #e6b87d, #ff4d6d, #e6b87d, transparent);
+        }
+
+        /* نبض القلب */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.14); }
+            70% { transform: scale(1); }
+        }
+
+        .heart-beat {
+            display: inline-block;
+            animation: heartbeat 2.2s infinite ease-in-out;
+        }
+
+        /* أنيميشن ظهور المحتوى */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-reveal {
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.35s; opacity: 0; }
+        .delay-3 { animation-delay: 0.55s; opacity: 0; }
+        .delay-4 { animation-delay: 0.75s; opacity: 0; }
+
+        /* زر متوهج */
+        .glow-btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 77, 109, 0.65);
+        }
+
+        .glow-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* قلوب متطايرة عند الضغط */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.5rem;
+            animation: floatBurst 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.6) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+            }
+        }
+
+        /* فاصل ذهبي مزخرف */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(230, 184, 125, 0.6), transparent);
+        }
+
+        /* إطارات البولارويد للصور */
+        .polaroid-card {
+            background: linear-gradient(180deg, #fffaf5 0%, #f7ece4 100%);
+            color: #2b0916;
+            padding: 12px 12px 18px 12px;
+            border-radius: 16px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-6px) rotate(0deg) !important;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.25);
+        }
+
+        .polaroid-photo-frame {
+            aspect-ratio: 4 / 4;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #4a1026 0%, #240612 100%);
+        }
+
+        .polaroid-caption {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(43, 9, 22, 0.25);
+            color: #3b0d1f;
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            width: 100%;
+            padding: 6px 4px;
+            margin-top: 10px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .polaroid-caption:focus {
+            border-bottom-color: #c9184a;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- خلفية القلوب المتوهجة -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- الشاشة الأولى: الظرف المغلق -->
+    <main id="intro-screen" class="relative z-10 w-full max-w-md mx-auto my-auto flex flex-col items-center justify-center min-h-[85vh]">
+        <div class="envelope-wrapper w-full">
+            <div class="envelope-box rounded-3xl p-8 sm:p-10 text-center">
+                <!-- ختم القلب -->
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-500/20 to-amber-400/10 border border-rose-400/30 flex items-center justify-center shadow-inner">
+                    <span class="text-4xl heart-beat">💌</span>
+                </div>
+
+                <p class="text-amber-200/80 text-sm tracking-wide mb-2 font-medium">
+                    رسالة سرية من القلب
+                </p>
+
+                <h1 class="text-2xl sm:text-3xl font-bold text-white mb-3 leading-relaxed">
+                    رسالة خاصة لـ <span class="text-rose-400">سرو</span> ❤️
+                </h1>
+
+                <p class="text-rose-100/75 text-sm sm:text-base mb-8 leading-relaxed">
+                    في كلام جوا قلبي كان لازم يوصلك.. افتحي الرسالة دي وإنتي براك
+                </p>
+
+                <button id="open-letter-btn" onclick="openLetter()" class="glow-btn w-full py-4 px-6 rounded-2xl text-white font-bold text-lg flex items-center justify-center gap-3 cursor-pointer">
+                    <span>افتحي الرسالة</span>
+                    <span class="text-xl">✨</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- الشاشة الثانية: محتوى الرسالة الكاملة -->
+    <section id="letter-screen" class="hidden relative z-10 w-full max-w-xl mx-auto py-6 sm:py-10 space-y-6">
+
+        <!-- بطاقة العنوان الرئيسي -->
+        <div class="glass-card rounded-3xl p-6 sm:p-10 text-center animate-reveal delay-1">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/25 text-rose-200 text-xs sm:text-sm mb-5">
+                <span>👑</span>
+                <span>إلى أغلى إنسانة في الدنيا</span>
+            </div>
+
+            <h1 class="font-poetic text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-rose-200 to-amber-200 leading-snug mb-3">
+                إلى حبيبتي ساره المالكة قلبي وحياتي
+            </h1>
+
+            <p class="text-rose-300/90 text-base sm:text-lg font-medium">
+                يا أجمل <span class="text-amber-300 font-bold">«سرو»</span> عرفتها عيوني ✨
+            </p>
+
+            <div class="gold-divider my-6"></div>
+
+            <!-- نص الرسالة العاطفية -->
+            <div class="font-poetic text-right text-rose-50/95 text-xl sm:text-2xl leading-[2.1] space-y-5 px-1 sm:px-3">
+                <p>
+                    يا <span class="text-rose-300 font-bold">ساره</span>، يمكن الكلام مرات يعجز يوصف إحساس القلب، بس الحقيقة الواضحة لي زي الشمس إنك بقيتي روحي وكل دنيتي.
+                </p>
+                <p>
+                    من يوم ما دخلتي حياتي، كل تفاصيل يومي اتغيرت وبقى ليها طعم تاني.. ضحكتك بقت راحتي، وصوتك هو الأمان اللي بهرب ليه من زحمة الدنيا، ووجودك جنبي هو أعظم نعمة ربنا رزقني بيها.
+                </p>
+                <p>
+                    إنتي ما بس حبيبتي يا <span class="text-amber-200 font-bold">سرو</span>، إنتي صاحبتي، وأهلي، وسندي، والحتة الحلوة في كل يوم بعيشه. بوعدك أفضل جنبك، أحبك، وأحافظ على قلبك طول العمر.
+                </p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-rose-300/15 flex items-center justify-between text-sm text-rose-200/80">
+                <span>بكل حب الدنيا ❤️</span>
+                <span class="font-poetic text-lg text-amber-200">إلى الأبد ليكِ</span>
+            </div>
+        </div>
+
+        <!-- عداد حبنا المباشر -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center animate-reveal delay-2">
+            <div class="flex items-center justify-center gap-2 text-amber-200 mb-2">
+                <span class="text-lg">⏳</span>
+                <h2 class="text-lg sm:text-xl font-bold">عدّاد حبنا</h2>
+            </div>
+            <p class="text-rose-200/75 text-xs sm:text-sm mb-5">
+                مع بعض من يوم <span class="text-white font-semibold dir-ltr inline-block">16 / 6 / 2026</span>
+            </p>
+
+            <!-- شبكة الوقت -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4" id="counter-grid">
+                <div class="bg-black/35 border border-rose-400/20 rounded-2xl p-3 sm:p-4">
+                    <div id="days" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0</div>
+                    <div class="text-xs sm:text-sm text-rose-100/75 mt-1">يوم</div>
+                </div>
+                <div class="bg-black/35 border border-rose-400/20 rounded-2xl p-3 sm:p-4">
+                    <div id="hours" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0</div>
+                    <div class="text-xs sm:text-sm text-rose-100/75 mt-1">ساعة</div>
+                </div>
+                <div class="bg-black/35 border border-rose-400/20 rounded-2xl p-3 sm:p-4">
+                    <div id="minutes" class="text-2xl sm:text-3xl font-extrabold text-rose-300">0</div>
+                    <div class="text-xs sm:text-sm text-rose-100/75 mt-1">دقيقة</div>
+                </div>
+                <div class="bg-black/35 border border-rose-400/20 rounded-2xl p-3 sm:p-4">
+                    <div id="seconds" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+                    <div class="text-xs sm:text-sm text-rose-100/75 mt-1">ثانية</div>
+                </div>
+            </div>
+
+            <p id="counter-note" class="text-xs text-rose-200/60 mt-4">
+                وكل ثانية بتعدي بحبك أكتر من اللي قبلها 💕
+            </p>
+        </div>
+
+        <!-- قسم الذكريات والصور (Polaroid Gallery) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center animate-reveal delay-3" id="memories-section">
+            <div class="flex items-center justify-center gap-2 text-amber-200 mb-1">
+                <span class="text-xl">📸</span>
+                <h2 class="text-xl sm:text-2xl font-bold">ذكرياتنا الحلوة</h2>
+            </div>
+            <p class="text-rose-200/75 text-xs sm:text-sm mb-6 editor-only-hint">
+                اختار 3 صور ليكم وعدّل التعليق تحت كل صورة قبل ما تحفظ الصفحة 👇
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <!-- بطاقة الصورة 1 -->
+                <div class="polaroid-card sm:-rotate-2" data-slot="0">
+                    <div class="polaroid-photo-frame group flex items-center justify-center">
+                        <img id="photo-preview-0" src="" alt="ذكرى 1" class="hidden w-full h-full object-cover">
+                        <div id="photo-placeholder-0" class="flex flex-col items-center justify-center p-4 text-center text-rose-200/80">
+                            <span class="text-3xl mb-2">🌹</span>
+                            <span class="text-xs">أول لحظة حلوة سوا</span>
+                        </div>
+                        <label for="photo-input-0" class="editor-control absolute inset-0 bg-black/50 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-white gap-1">
+                            <span class="px-3 py-1.5 rounded-full bg-rose-600 text-xs font-bold shadow-lg">+ إضافة صورة</span>
+                        </label>
+                        <input type="file" id="photo-input-0" accept="image/*" class="hidden editor-control" onchange="handlePhotoUpload(event, 0)">
+                    </div>
+                    <input type="text" id="caption-0" class="polaroid-caption" value="أحلى صدفة في حياتي ❤️" aria-label="تعليق الصورة الأولى">
+                </div>
+
+                <!-- بطاقة الصورة 2 -->
+                <div class="polaroid-card sm:translate-y-1" data-slot="1">
+                    <div class="polaroid-photo-frame group flex items-center justify-center">
+                        <img id="photo-preview-1" src="" alt="ذكرى 2" class="hidden w-full h-full object-cover">
+                        <div id="photo-placeholder-1" class="flex flex-col items-center justify-center p-4 text-center text-rose-200/80">
+                            <span class="text-3xl mb-2">✨</span>
+                            <span class="text-xs">ضحكتك بالدنيا</span>
+                        </div>
+                        <label for="photo-input-1" class="editor-control absolute inset-0 bg-black/50 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-white gap-1">
+                            <span class="px-3 py-1.5 rounded-full bg-rose-600 text-xs font-bold shadow-lg">+ إضافة صورة</span>
+                        </label>
+                        <input type="file" id="photo-input-1" accept="image/*" class="hidden editor-control" onchange="handlePhotoUpload(event, 1)">
+                    </div>
+                    <input type="text" id="caption-1" class="polaroid-caption" value="ضحكتك بترد الروح يا سرو ✨" aria-label="تعليق الصورة الثانية">
+                </div>
+
+                <!-- بطاقة الصورة 3 -->
+                <div class="polaroid-card sm:rotate-2" data-slot="2">
+                    <div class="polaroid-photo-frame group flex items-center justify-center">
+                        <img id="photo-preview-2" src="" alt="ذكرى 3" class="hidden w-full h-full object-cover">
+                        <div id="photo-placeholder-2" class="flex flex-col items-center justify-center p-4 text-center text-rose-200/80">
+                            <span class="text-3xl mb-2">👑</span>
+                            <span class="text-xs">ملكتي للأبد</span>
+                        </div>
+                        <label for="photo-input-2" class="editor-control absolute inset-0 bg-black/50 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center cursor-pointer text-white gap-1">
+                            <span class="px-3 py-1.5 rounded-full bg-rose-600 text-xs font-bold shadow-lg">+ إضافة صورة</span>
+                        </label>
+                        <input type="file" id="photo-input-2" accept="image/*" class="hidden editor-control" onchange="handlePhotoUpload(event, 2)">
+                    </div>
+                    <input type="text" id="caption-2" class="polaroid-caption" value="مع بعض طول العمر 💕" aria-label="تعليق الصورة الثالثة">
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة التفاعل اللطيف -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center animate-reveal delay-3">
+            <p class="text-rose-100/80 text-sm mb-4">
+                كل ما تشتاقي لي أو تحبي تشوفي حاجة حلوة..
+            </p>
+
+            <button id="love-tap-btn" onclick="triggerLoveSurprise(event)" class="glow-btn py-3.5 px-8 rounded-2xl text-white font-bold text-base sm:text-lg inline-flex items-center justify-center gap-2 cursor-pointer">
+                <span>اضغطي هنا يا سرو</span>
+                <span class="heart-beat">💖</span>
+            </button>
+
+            <!-- صندوق الرسائل المتغيرة -->
+            <div id="sweet-note-box" class="mt-5 min-h-[3.5rem] flex items-center justify-center px-4 py-3 rounded-2xl bg-rose-950/50 border border-rose-400/20 transition-all duration-300">
+                <p id="sweet-note-text" class="text-amber-200 font-medium text-base sm:text-lg">
+                    إنتي أجمل صدفة وأحلى قدر في حياتي يا ساره ❤️
+                </p>
+            </div>
+        </div>
+
+        <!-- لوحة تصدير الصفحة الجاهزة بالصور (تختفي تلقائياً في النسخة المرسلة لساره) -->
+        <div id="export-panel" class="editor-control glass-card rounded-3xl p-6 text-center border border-amber-300/30 animate-reveal delay-4">
+            <h3 class="text-amber-200 font-bold text-base sm:text-lg mb-2">
+                جاهز تبعتها لـ ساره؟ 💌
+            </h3>
+            <p class="text-rose-100/80 text-xs sm:text-sm mb-4 leading-relaxed">
+                بعد ما ترفع الصور وتكتب التعليقات، اضغط الزر ده عشان ينزل ليك ملف <strong class="text-white">index.html</strong> مدموجة جواه الصور وجاهز للرفع على Netlify أو Tiiny.host طوالي.
+            </p>
+            <button onclick="exportReadyPage()" class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-gradient-to-l from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white font-bold text-sm sm:text-base shadow-lg transition transform active:scale-95 cursor-pointer">
+                حفظ الصفحة بالصور كملف جاهز للنشر ⬇️
+            </button>
+            <p id="export-status" class="text-xs text-emerald-300 mt-3 hidden"></p>
+        </div>
+
+        <!-- تذييل بسيط -->
+        <footer class="text-center text-rose-200/40 text-xs pb-4 animate-reveal delay-4">
+            صُنع بكل حب خصيصاً لـ ساره (سرو) 🌹
+        </footer>
+    </section>
+
+    <script>
+        // ==========================================
+        // 0. رفع الصور وضغطها لتعمل بسلاسة داخل الملف
+        // ==========================================
+        function handlePhotoUpload(event, slotIndex) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    // تصغير أبعاد الصورة بذكاء للحفاظ على جودة عالية وحجم ملف خفيف عند المشاركة
+                    const maxDim = 900;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    const tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = width;
+                    tempCanvas.height = height;
+                    const tempCtx = tempCanvas.getContext('2d');
+                    tempCtx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = tempCanvas.toDataURL('image/jpeg', 0.85);
+                    const previewEl = document.getElementById(`photo-preview-${slotIndex}`);
+                    const placeholderEl = document.getElementById(`photo-placeholder-${slotIndex}`);
+
+                    previewEl.src = compressedDataUrl;
+                    previewEl.classList.remove('hidden');
+                    placeholderEl.classList.add('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // تصدير صفحة HTML مستقلة تحتوي على الصور المرفوعة بدون أزرار التعديل
+        function exportReadyPage() {
+            const cloneDoc = document.documentElement.cloneNode(true);
+
+            // تثبيت نصوص التعليقات داخل عناصر نصية ثابتة في النسخة النهائية
+            for (let i = 0; i < 3; i++) {
+                const liveInput = document.getElementById(`caption-${i}`);
+                const clonedInput = cloneDoc.querySelector(`#caption-${i}`);
+                if (liveInput && clonedInput) {
+                    const captionP = cloneDoc.ownerDocument.createElement('p');
+                    captionP.className = 'polaroid-caption border-none';
+                    captionP.textContent = liveInput.value;
+                    clonedInput.replaceWith(captionP);
+                }
+
+                // التأكد من نقل الصورة المرفوعة
+                const liveImg = document.getElementById(`photo-preview-${i}`);
+                const clonedImg = cloneDoc.querySelector(`#photo-preview-${i}`);
+                if (liveImg && clonedImg && liveImg.getAttribute('src')) {
+                    clonedImg.setAttribute('src', liveImg.getAttribute('src'));
+                }
+            }
+
+            // إزالة أدوات التعديل وتلميح المحرر ولوحة التصدير من النسخة الموجهة لساره
+            cloneDoc.querySelectorAll('.editor-control, .editor-only-hint').forEach(el => el.remove());
+
+            // إرجاع شاشة الظرف المغلق لتكون أول ما تراه ساره عند فتح الرابط
+            const clonedIntro = cloneDoc.querySelector('#intro-screen');
+            const clonedLetter = cloneDoc.querySelector('#letter-screen');
+            if (clonedIntro && clonedLetter) {
+                clonedIntro.classList.remove('hidden');
+                clonedIntro.style.opacity = '1';
+                clonedIntro.style.transform = 'none';
+                clonedLetter.classList.add('hidden');
+            }
+
+            const finalHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+            const downloadUrl = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(downloadUrl);
+
+            const statusEl = document.getElementById('export-status');
+            statusEl.textContent = '✅ تم تنزيل ملف index.html بالصور بنجاح! ارفعه طوالي على Netlify أو Tiiny.host.';
+            statusEl.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 1. رسائل لطيفة متغيرة عند الضغط على الزر
+        // ==========================================
+        const sweetNotes = [
+            "إنتي أجمل صدفة وأحلى قدر في حياتي يا ساره ❤️",
+            "عيونك دي وطن تاني ما داير أطلع منه أبداً ✨",
+            "يا سرو، ضحكتك بتنسيني تعب الدنيا كله 🌸",
+            "وجودك في حياتي هو أكبر فوز ليا في الدنيا 👑",
+            "بحبك اليوم، وبكرة، وكل العمر الجاي يا ساره 💕",
+            "إنتي الملكة المتربعة على عرش قلبي لوحدك 💖",
+            "كل ما أشوف اسمك قلبي بيدق من الفرحة 💓",
+            "ربنا يخليكي ليا وما يحرمني منك أبداً يا سرو 🤲❤️"
+        ];
+        let noteIndex = 0;
+
+        function triggerLoveSurprise(event) {
+            // تغيير الرسالة اللطيفة بتأثير ناعم
+            noteIndex = (noteIndex + 1) % sweetNotes.length;
+            const noteText = document.getElementById('sweet-note-text');
+            const noteBox = document.getElementById('sweet-note-box');
+
+            noteBox.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+                noteText.textContent = sweetNotes[noteIndex];
+                noteBox.style.transform = 'scale(1)';
+            }, 140);
+
+            // إطلاق قلوب متطايرة من مكان الضغط أو منتصف الزر
+            const rect = event.currentTarget.getBoundingClientRect();
+            const originX = event.clientX || (rect.left + rect.width / 2);
+            const originY = event.clientY || (rect.top + rect.height / 2);
+
+            burstHearts(originX, originY, 16);
+        }
+
+        function burstHearts(x, y, count) {
+            const emojis = ['❤️', '💖', '💕', '✨', '🌹', '💗'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'burst-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = `${x}px`;
+                heart.style.top = `${y}px`;
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const distance = 70 + Math.random() * 140;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 60;
+                const rot = (Math.random() - 0.5) * 90;
+
+                heart.style.setProperty('--tx', `${tx}px`);
+                heart.style.setProperty('--ty', `${ty}px`);
+                heart.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1850);
+            }
+        }
+
+        // ==========================================
+        // 2. فتح الظرف والانتقال للرسالة
+        // ==========================================
+        function openLetter() {
+            const intro = document.getElementById('intro-screen');
+            const letter = document.getElementById('letter-screen');
+
+            // قلوب احتفالية عند الفتح
+            burstHearts(window.innerWidth / 2, window.innerHeight / 2, 24);
+
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(0.92)';
+            intro.style.transition = 'all 0.5s ease';
+
+            setTimeout(() => {
+                intro.classList.add('hidden');
+                letter.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 450);
+        }
+
+        // ==========================================
+        // 3. عدّاد حبنا المباشر من تاريخ 16/6/2026
+        // ==========================================
+        const startDate = new Date('2026-06-16T00:00:00').getTime();
+
+        function updateLoveCounter() {
+            const now = new Date().getTime();
+            const diff = Math.abs(now - startDate);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        updateLoveCounter();
+        setInterval(updateLoveCounter, 1000);
+
+        // ==========================================
+        // 4. خلفية جزيئات وقلوب ناعمة متحركة (Canvas)
+        // ==========================================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class FloatingParticle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 20;
+                this.size = 2 + Math.random() * 4;
+                this.speedY = 0.25 + Math.random() * 0.65;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.opacity = 0.15 + Math.random() * 0.45;
+                this.isHeart = Math.random() > 0.65;
+            }
+
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                if (this.isHeart) {
+                    ctx.fillStyle = '#ff4d6d';
+                    ctx.font = `${this.size * 3.2}px serif`;
+                    ctx.fillText('♥', this.x, this.y);
+                } else {
+                    ctx.fillStyle = '#ffd6de';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 0.6, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            const count = Math.min(45, Math.floor(window.innerWidth / 12));
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new FloatingParticle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.update();
+                p.draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = function () {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
